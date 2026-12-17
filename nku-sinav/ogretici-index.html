@@ -1,0 +1,102 @@
+<!-- ===== 1) İSKELET: "!" yaz + Tab bas, bunlar kendiliğinden gelir ===== -->
+<!DOCTYPE html>
+<html lang="tr">   <!-- "en" yazıyorsa "tr" yap -->
+<head>
+  <meta charset="UTF-8">   <!-- Türkçe harfler bozulmasın -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">   <!-- telefonda düzgün görünsün -->
+  <title>Sayfa Adı</title>   <!-- sekmede yazan ad -->
+
+  <!-- ===== 2) KABLO 1: CSS'i bağla (head'in içinde) ===== -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== 3) ÇATI: header = en üst ===== -->
+  <header>
+    <!-- logo + başlık bir kutuda (CSS'te sola gidecek) -->
+    <div class="logo">
+      <img src="img/logo.png" alt="Logo" width="50">   <!-- resim img klasöründe, adı birebir aynı -->
+      <h1>Sayfa Başlığı</h1>   <!-- sayfada 1 tane h1 -->
+    </div>
+
+    <!-- MENÜ: header'ın İÇİNDE (CSS'te sağa gidecek) -->
+    <nav>
+      <ul>   <!-- ul = liste, li = liste elemanı, a = link -->
+        <li><a href="#hakkimda">Hakkımda</a></li>   <!-- #hakkimda → id="hakkimda" olan yere gider -->
+        <li><a href="#program">Program</a></li>
+        <li><a href="#hesap">Not Hesapla</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== 4) ODALAR: main = asıl içerik ===== -->
+  <main>
+
+    <!-- article = solda geniş kısım -->
+    <article>
+
+      <!-- her bölüm bir section, her section'a bir id -->
+      <section id="hakkimda">
+        <h2>Hakkımda</h2>   <!-- bölüm başlıkları h2 -->
+        <p>Paragraf yazısı buraya.</p>   <!-- p = paragraf -->
+        <img src="img/okul.jpg" alt="Okul" width="300">   <!-- alt = resim çıkmazsa yazan yazı -->
+      </section>
+
+      <!-- TABLO: table > tr (satır) > th (başlık) / td (hücre) -->
+      <section id="program">
+        <h2>Program</h2>
+        <table>
+          <tr>
+            <th colspan="2">Başlık</th>   <!-- colspan="2" = 2 SÜTUNU birleştir (yana) -->
+          </tr>
+          <tr>
+            <td rowspan="2">Pazartesi</td>   <!-- rowspan="2" = 2 SATIRI birleştir (aşağı) -->
+            <td>İnternet Prog.</td>
+          </tr>
+          <tr>
+            <td>Görsel Prog.</td>   <!-- üstteki rowspan yer kapladı, burada 1 td eksik -->
+          </tr>
+        </table>
+      </section>
+
+      <!-- FORM + HESAPLAMA: id'ler JS'te kullanılacak -->
+      <section id="hesap">
+        <h2>Not Hesapla</h2>
+        <label for="vize">Vize:</label>   <!-- for = hangi kutunun yazısı -->
+        <input type="number" id="vize">   <!-- input = kutu, kapanışı YOK -->
+        <label for="final">Final:</label>
+        <input type="number" id="final">
+        <button onclick="hesapla()">Hesapla</button>   <!-- tıklayınca JS'teki hesapla() çalışır -->
+        <p id="sonuc"></p>   <!-- sonuç buraya yazılacak, şimdilik boş -->
+      </section>
+
+    </article>
+
+    <!-- aside = sağda dar yan sütun -->
+    <aside>
+      <h3>Duyurular</h3>
+      <p>Sınav yaklaşıyor!</p>
+      <a href="https://www.nku.edu.tr" target="_blank">Okul sitesi</a>   <!-- target="_blank" = yeni sekmede açar -->
+    </aside>
+
+  </main>
+
+  <!-- ===== 5) ZEMİN: footer = en alt ===== -->
+  <footer>
+    <p>&copy; 2026 Adın Soyadın</p>   <!-- &copy; = © işareti -->
+  </footer>
+
+  <!-- ===== 6) KABLO 2: JS'i bağla (</body>'den HEMEN ÖNCE) ===== -->
+  <script src="script.js"></script>
+</body>
+</html>
+
+<!--
+  ============ HATIRLA ============
+  ✔ Sıra: header → main (article + aside) → footer
+  ✔ Açtığını kapat: <p> ... </p>   (img, input, br, link, meta kapanmaz)
+  ✔ Menü linki #ad  ↔  bölümün id="ad"   → BİREBİR aynı
+  ✔ Resim yolu: img/dosya.png   (C:\Users\... YAZMA)
+  ✔ Her değişiklikten sonra: Ctrl+S → tarayıcıda F5
+  ✔ Hata varsa: F12 → Console (kırmızı yazı)
+-->
