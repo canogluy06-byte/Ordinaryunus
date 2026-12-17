@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NKÜ Öğrenci Sayfası</title>
+  <style>
+/* Hoca: "box-sizing border-box mutlaka" */
+* {
+  box-sizing: border-box;
+}
+
+/* 4. RENKLER */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #1f2937;
+}
+
+/* 1. HEADER: logo solda, menü sağda */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e3a8a;
+  color: #ffffff;
+  padding: 10px 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* 2. NAVİGASYON */
+nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: #facc15;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #ffffff;
+}
+
+/* 3. DÜZEN: article solda (geniş), aside sağda (dar) */
+main {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+article {
+  flex: 3;
+}
+
+aside {
+  flex: 1;
+  background-color: #ffffff;
+  border-left: 5px solid #facc15;
+  padding: 16px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+section {
+  background-color: #ffffff;
+  border-left: 5px solid #1e3a8a;
+  padding: 16px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+}
+
+/* TABLO */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #94a3b8;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1e3a8a;
+  color: #ffffff;
+}
+
+/* FORM */
+input {
+  padding: 6px;
+  margin: 4px 8px 8px 0;
+}
+
+button {
+  background-color: #16a34a;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+#sonuc, #sinifort {
+  font-weight: bold;
+}
+
+footer {
+  background-color: #0f172a;
+  color: #ffffff;
+  text-align: center;
+  padding: 10px;
+}
+
+/* TELEFON: her şey alt alta */
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  main {
+    flex-direction: column;
+  }
+  aside {
+    align-self: stretch;
+  }
+}
+</style>
+</head>
+<body>
+
+  <!-- 1. HEADER: solda logo + başlık, sağda menü -->
+  <header>
+    <div class="logo">
+      <img src="data:image/png;base64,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" alt="NKÜ Logo" width="50">
+      <h1>NKÜ Öğrenci Sayfası</h1>
+    </div>
+
+    <!-- 2. NAVİGASYON: header'ın içinde -->
+    <nav>
+      <ul>
+        <li><a href="#hakkimda">Hakkımda</a></li>
+        <li><a href="#program">Ders Programı</a></li>
+        <li><a href="#hesap">Not Hesapla</a></li>
+        <li><a href="#ogrenciler">Öğrenci Listesi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 3. DÜZEN: solda içerik (article), sağda yan sütun (aside) -->
+  <main>
+    <article>
+
+      <section id="hakkimda">
+        <h2>Hakkımda</h2>
+        <p>Tekirdağ Namık Kemal Üniversitesi, Teknik Bilimler MYO, Bilgisayar Programcılığı 2. sınıf öğrencisiyim.</p>
+        <ul>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+        </ul>
+      </section>
+
+      <!-- TABLO: rowspan ve colspan -->
+      <section id="program">
+        <h2>Ders Programı</h2>
+        <table>
+          <tr>
+            <th colspan="3">Haftalık Ders Programı</th>
+          </tr>
+          <tr>
+            <th>Gün</th>
+            <th>Saat</th>
+            <th>Ders</th>
+          </tr>
+          <tr>
+            <td rowspan="2">Pazartesi</td>
+            <td>09:00</td>
+            <td>İnternet Programcılığı I</td>
+          </tr>
+          <tr>
+            <td>13:00</td>
+            <td>Nesne Tabanlı Programlama II</td>
+          </tr>
+          <tr>
+            <td>Salı</td>
+            <td>10:00</td>
+            <td>Web Tasarımın Temelleri</td>
+          </tr>
+          <tr>
+            <td>Çarşamba</td>
+            <td colspan="2">Ders yok, proje günü</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- 5. HESAPLAMA: not ortalaması -->
+      <section id="hesap">
+        <h2>Not Hesapla</h2>
+        <p>Ortalama = Vize × %40 + Final × %60</p>
+        <label for="vize">Vize:</label>
+        <input type="number" id="vize" placeholder="0-100">
+        <label for="final">Final:</label>
+        <input type="number" id="final" placeholder="0-100">
+        <button onclick="hesapla()">Hesapla</button>
+        <p id="sonuc"></p>
+      </section>
+
+      <!-- DİZİ + FOR ile TABLO YAP -->
+      <section id="ogrenciler">
+        <h2>Öğrenci Listesi</h2>
+        <input type="text" id="ad" placeholder="Öğrenci adı">
+        <input type="number" id="puan" placeholder="Puanı">
+        <button onclick="ekle()">Ekle</button>
+        <table id="liste"></table>
+        <p id="sinifort"></p>
+      </section>
+
+    </article>
+
+    <aside>
+      <h3>Duyurular</h3>
+      <p>Final sınavları 4-15 Ocak 2027.</p>
+      <p>Bütünleme sınavları 25-29 Ocak 2027.</p>
+      <a href="https://www.nku.edu.tr" target="_blank">Okulun sitesi</a>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NKÜ Öğrenci Sayfası</p>
+  </footer>
+
+  <script>
+/* 5. NOT HESAPLAMA */
+function hesapla() {
+  var v = document.getElementById("vize").value;
+  var f = document.getElementById("final").value;
+  var sonuc = document.getElementById("sonuc");
+
+  if (v == "" || f == "") {
+    sonuc.innerHTML = "Lütfen iki notu da girin.";
+    sonuc.style.color = "red";
+    return;
+  }
+
+  // Number() unutma: yoksa "40" + "60" = "4060"
+  var ortalama = Number(v) * 0.4 + Number(f) * 0.6;
+
+  if (ortalama >= 50) {
+    sonuc.innerHTML = "Ortalama: " + ortalama + " - GEÇTİ";
+    sonuc.style.color = "green";
+  } else {
+    sonuc.innerHTML = "Ortalama: " + ortalama + " - KALDI";
+    sonuc.style.color = "red";
+  }
+}
+
+/* TABLO YAP: diziler fonksiyonun DIŞINDA */
+var adlar = [];
+var puanlar = [];
+
+function ekle() {
+  var ad = document.getElementById("ad").value;
+  var puan = document.getElementById("puan").value;
+
+  if (ad == "" || puan == "") {
+    alert("Ad ve puan boş olamaz.");
+    return;
+  }
+
+  adlar.push(ad);
+  puanlar.push(Number(puan));
+
+  var tablo = "<tr><th>Sıra</th><th>Ad</th><th>Puan</th></tr>";
+  var toplam = 0;
+
+  for (var i = 0; i < adlar.length; i++) {
+    tablo += "<tr><td>" + (i + 1) + "</td><td>" + adlar[i] + "</td><td>" + puanlar[i] + "</td></tr>";
+    toplam += puanlar[i];
+  }
+
+  document.getElementById("liste").innerHTML = tablo;
+  document.getElementById("sinifort").innerHTML = "Sınıf ortalaması: " + (toplam / adlar.length).toFixed(2);
+
+  // kutuları temizle
+  document.getElementById("ad").value = "";
+  document.getElementById("puan").value = "";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NKÜ Öğrenci Sayfası</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. HEADER: solda logo + başlık, sağda menü -->
+  <header>
+    <div class="logo">
+      <img src="img/logo.png" alt="NKÜ Logo" width="50">
+      <h1>NKÜ Öğrenci Sayfası</h1>
+    </div>
+
+    <!-- 2. NAVİGASYON: header'ın içinde -->
+    <nav>
+      <ul>
+        <li><a href="#hakkimda">Hakkımda</a></li>
+        <li><a href="#program">Ders Programı</a></li>
+        <li><a href="#hesap">Not Hesapla</a></li>
+        <li><a href="#ogrenciler">Öğrenci Listesi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 3. DÜZEN: solda içerik (article), sağda yan sütun (aside) -->
+  <main>
+    <article>
+
+      <section id="hakkimda">
+        <h2>Hakkımda</h2>
+        <p>Tekirdağ Namık Kemal Üniversitesi, Teknik Bilimler MYO, Bilgisayar Programcılığı 2. sınıf öğrencisiyim.</p>
+        <ul>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+        </ul>
+      </section>
+
+      <!-- TABLO: rowspan ve colspan -->
+      <section id="program">
+        <h2>Ders Programı</h2>
+        <table>
+          <tr>
+            <th colspan="3">Haftalık Ders Programı</th>
+          </tr>
+          <tr>
+            <th>Gün</th>
+            <th>Saat</th>
+            <th>Ders</th>
+          </tr>
+          <tr>
+            <td rowspan="2">Pazartesi</td>
+            <td>09:00</td>
+            <td>İnternet Programcılığı I</td>
+          </tr>
+          <tr>
+            <td>13:00</td>
+            <td>Nesne Tabanlı Programlama II</td>
+          </tr>
+          <tr>
+            <td>Salı</td>
+            <td>10:00</td>
+            <td>Web Tasarımın Temelleri</td>
+          </tr>
+          <tr>
+            <td>Çarşamba</td>
+            <td colspan="2">Ders yok, proje günü</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- 5. HESAPLAMA: not ortalaması -->
+      <section id="hesap">
+        <h2>Not Hesapla</h2>
+        <p>Ortalama = Vize × %40 + Final × %60</p>
+        <label for="vize">Vize:</label>
+        <input type="number" id="vize" placeholder="0-100">
+        <label for="final">Final:</label>
+        <input type="number" id="final" placeholder="0-100">
+        <button onclick="hesapla()">Hesapla</button>
+        <p id="sonuc"></p>
+      </section>
+
+      <!-- DİZİ + FOR ile TABLO YAP -->
+      <section id="ogrenciler">
+        <h2>Öğrenci Listesi</h2>
+        <input type="text" id="ad" placeholder="Öğrenci adı">
+        <input type="number" id="puan" placeholder="Puanı">
+        <button onclick="ekle()">Ekle</button>
+        <table id="liste"></table>
+        <p id="sinifort"></p>
+      </section>
+
+    </article>
+
+    <aside>
+      <h3>Duyurular</h3>
+      <p>Final sınavları 4-15 Ocak 2027.</p>
+      <p>Bütünleme sınavları 25-29 Ocak 2027.</p>
+      <a href="https://www.nku.edu.tr" target="_blank">Okulun sitesi</a>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NKÜ Öğrenci Sayfası</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

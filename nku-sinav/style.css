@@ -1,0 +1,140 @@
+/* Hoca: "box-sizing border-box mutlaka" */
+* {
+  box-sizing: border-box;
+}
+
+/* 4. RENKLER */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #1f2937;
+}
+
+/* 1. HEADER: logo solda, menü sağda */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e3a8a;
+  color: #ffffff;
+  padding: 10px 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* 2. NAVİGASYON */
+nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: #facc15;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #ffffff;
+}
+
+/* 3. DÜZEN: article solda (geniş), aside sağda (dar) */
+main {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+article {
+  flex: 3;
+}
+
+aside {
+  flex: 1;
+  background-color: #ffffff;
+  border-left: 5px solid #facc15;
+  padding: 16px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+section {
+  background-color: #ffffff;
+  border-left: 5px solid #1e3a8a;
+  padding: 16px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+}
+
+/* TABLO */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #94a3b8;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1e3a8a;
+  color: #ffffff;
+}
+
+/* FORM */
+input {
+  padding: 6px;
+  margin: 4px 8px 8px 0;
+}
+
+button {
+  background-color: #16a34a;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+#sonuc, #sinifort {
+  font-weight: bold;
+}
+
+footer {
+  background-color: #0f172a;
+  color: #ffffff;
+  text-align: center;
+  padding: 10px;
+}
+
+/* TELEFON: her şey alt alta */
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  main {
+    flex-direction: column;
+  }
+  aside {
+    align-self: stretch;
+  }
+}
