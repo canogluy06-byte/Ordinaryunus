@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NKÜ Not Portalı</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    /* 4. RENKLER: sayfa zemini ve yazı */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #1f2937;
+    }
+
+    /* 1. HEADER: logo solda, menü sağda */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #1e3a8a;
+      color: #ffffff;
+      padding: 10px 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    /* 2. NAVİGASYON */
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: #facc15;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    /* 3. DÜZEN */
+    main {
+      padding: 20px;
+    }
+
+    .kartlar {
+      display: flex;
+      gap: 20px;
+    }
+
+    .kart {
+      flex: 1;
+      background-color: #ffffff;
+      border-left: 5px solid #1e3a8a;
+      padding: 16px;
+      border-radius: 6px;
+    }
+
+    #hesap {
+      background-color: #ffffff;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 6px;
+    }
+
+    #hesap input {
+      padding: 6px;
+      margin: 4px 8px 8px 0;
+      width: 100px;
+    }
+
+    button {
+      background-color: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    #sonuc {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    footer {
+      background-color: #0f172a;
+      color: #ffffff;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* Telefon: alt alta */
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .kartlar {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HEADER -->
+  <header>
+    <div class="logo">
+      <!-- Sınavda burası: <img src="img/logo.png" alt="Logo" width="50"> -->
+      <svg width="50" height="50" viewBox="0 0 50 50" role="img" aria-label="Logo">
+        <circle cx="25" cy="25" r="24" fill="#ffffff"/>
+        <text x="25" y="31" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="15" fill="#1e3a8a">NKÜ</text>
+      </svg>
+      <h1>NKÜ Not Portalı</h1>
+    </div>
+
+    <!-- 2. NAVİGASYON -->
+    <nav>
+      <ul>
+        <li><a href="#duyurular">Duyurular</a></li>
+        <li><a href="#dersler">Dersler</a></li>
+        <li><a href="#hesap">Not Hesapla</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 3. DÜZEN -->
+  <main>
+    <section class="kartlar">
+      <article class="kart" id="duyurular">
+        <h2>Duyurular</h2>
+        <p>Final sınavları 4-15 Ocak 2027 tarihleri arasındadır.</p>
+        <p>Bütünleme sınavları 25-29 Ocak 2027.</p>
+      </article>
+
+      <article class="kart" id="dersler">
+        <h2>Dersler</h2>
+        <ul>
+          <li>İnternet Programcılığı I</li>
+          <li>Nesne Tabanlı Programlama II</li>
+          <li>Web Tasarımın Temelleri</li>
+        </ul>
+      </article>
+
+      <article class="kart">
+        <h2>İletişim</h2>
+        <p>Teknik Bilimler Meslek Yüksekokulu</p>
+        <p>Bilgisayar Programcılığı Programı</p>
+        <p>Tekirdağ</p>
+      </article>
+    </section>
+
+    <!-- 5. HESAPLAMA -->
+    <section id="hesap">
+      <h2>Not Hesapla</h2>
+      <p>Ortalama = Vize × %40 + Final × %60</p>
+      <label for="vize">Vize:</label>
+      <input type="number" id="vize" placeholder="0-100">
+      <label for="final">Final:</label>
+      <input type="number" id="final" placeholder="0-100">
+      <button onclick="hesapla()">Hesapla</button>
+      <p id="sonuc"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 NKÜ Not Portalı · Ders çalışması</p>
+  </footer>
+
+  <script>
+    function hesapla() {
+      var v = document.getElementById("vize").value;
+      var f = document.getElementById("final").value;
+      var sonuc = document.getElementById("sonuc");
+
+      if (v == "" || f == "") {
+        sonuc.innerHTML = "Lütfen iki notu da girin.";
+        sonuc.style.color = "red";
+        return;
+      }
+
+      var ortalama = Number(v) * 0.4 + Number(f) * 0.6;
+
+      if (ortalama >= 50) {
+        sonuc.innerHTML = "Ortalama: " + ortalama + " - GEÇTİ";
+        sonuc.style.color = "green";
+      } else {
+        sonuc.innerHTML = "Ortalama: " + ortalama + " - KALDI";
+        sonuc.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
